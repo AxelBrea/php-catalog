@@ -63,32 +63,53 @@ if (isset($_GET["category"])) {
 
     <h1>Catàleg de productes</h1>
 
-    <?php foreach ($products as $product): ?>
+    <nav>
+
+    <a href="products.php">
+        Tots els productes
+    </a>
+
+    <a href="products.php?category=Hardware">
+        Hardware
+    </a>
+
+    <a href="products.php?category=Perif%C3%A8rics">
+        Perifèrics
+    </a>
+
+</nav>
+
+<hr>
+
+   <?php foreach ($products as $product): ?>
+
+    <?php if ($category === "" || $product["category"] === $category): ?>
 
         <article>
 
-            <h2>
-                <?= htmlspecialchars($product["name"]) ?></h2>
+            <h2><?= htmlspecialchars($product["name"]) ?></h2>
 
-                <p>
-                    Categoria:
-                    <?= htmlspecialchars($product["category"]) ?>
-                </p>
+            <p>
+                Categoria:
+                <?= htmlspecialchars($product["category"]) ?>
+            </p>
 
-                <p>
-                    Preu:
-                    <?= $product["price"] ?> €
-                </p>
+            <p>
+                Preu:
+                <?= $product["price"] ?> €
+            </p>
 
-                <p>
-                    <?= priceLabel($product["price"]) ?>
-                </p>
+            <p>
+                <?= priceLabel($product["price"]) ?>
+            </p>
 
-            </article>
+        </article>
 
-            <hr>
+        <hr>
 
-    <?php endforeach; ?>
+    <?php endif; ?>
+
+<?php endforeach; ?>
 
 </body>
 </html>
